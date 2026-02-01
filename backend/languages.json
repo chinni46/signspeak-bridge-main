@@ -1,0 +1,25 @@
+{
+  "languages": [
+    {
+      "code": "ASL",
+      "name": "American Sign Language",
+      "enabled": true,
+      "model_count": 0,
+      "dataset_stats": {}
+    },
+    {
+      "code": "ISL",
+      "name": "Indian Sign Language",
+      "enabled": true,
+      "model_count": 0,
+      "dataset_stats": {}
+    },
+    {
+      "code": "BSL",
+      "name": "British Sign Language",
+      "enabled": true,
+      "model_count": 0,
+      "dataset_stats": {}
+    }
+  ]
+}

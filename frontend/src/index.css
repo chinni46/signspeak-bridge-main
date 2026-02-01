@@ -1,0 +1,240 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Core palette - Deep navy with teal accents */
+    --background: 220 25% 97%;
+    --foreground: 220 40% 13%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 40% 13%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 40% 13%;
+
+    --primary: 200 80% 35%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 200 80% 50%;
+
+    --secondary: 220 20% 94%;
+    --secondary-foreground: 220 40% 20%;
+
+    --muted: 220 15% 92%;
+    --muted-foreground: 220 15% 45%;
+
+    --accent: 165 60% 40%;
+    --accent-foreground: 0 0% 100%;
+
+    --success: 155 70% 40%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 20% 88%;
+    --input: 220 20% 88%;
+    --ring: 200 80% 35%;
+
+    --radius: 0.75rem;
+
+    /* Custom gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(200, 80%, 35%) 0%, hsl(180, 70%, 40%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(220, 40%, 13%) 0%, hsl(200, 60%, 20%) 50%, hsl(180, 50%, 25%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(0, 0%, 100%) 0%, hsl(220, 25%, 98%) 100%);
+    --gradient-glass: linear-gradient(135deg, hsla(0, 0%, 100%, 0.9) 0%, hsla(0, 0%, 100%, 0.7) 100%);
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px hsla(220, 40%, 13%, 0.05);
+    --shadow-md: 0 4px 12px hsla(220, 40%, 13%, 0.08);
+    --shadow-lg: 0 12px 40px hsla(220, 40%, 13%, 0.12);
+    --shadow-glow: 0 0 40px hsla(200, 80%, 50%, 0.3);
+    --shadow-success: 0 0 20px hsla(155, 70%, 40%, 0.4);
+
+    /* Sidebar defaults */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 220 30% 8%;
+    --foreground: 210 40% 98%;
+
+    --card: 220 30% 12%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 220 30% 10%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 180 70% 45%;
+    --primary-foreground: 220 30% 8%;
+    --primary-glow: 180 80% 55%;
+
+    --secondary: 220 25% 18%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 220 25% 15%;
+    --muted-foreground: 215 20% 60%;
+
+    --accent: 165 60% 45%;
+    --accent-foreground: 220 30% 8%;
+
+    --success: 155 70% 45%;
+    --success-foreground: 220 30% 8%;
+
+    --border: 220 25% 20%;
+    --input: 220 25% 20%;
+    --ring: 180 70% 45%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(180, 70%, 45%) 0%, hsl(200, 60%, 50%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(220, 30%, 5%) 0%, hsl(220, 35%, 12%) 50%, hsl(200, 40%, 15%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(220, 30%, 12%) 0%, hsl(220, 30%, 10%) 100%);
+    --gradient-glass: linear-gradient(135deg, hsla(220, 30%, 15%, 0.9) 0%, hsla(220, 30%, 12%, 0.7) 100%);
+
+    --shadow-glow: 0 0 60px hsla(180, 80%, 55%, 0.25);
+    --shadow-success: 0 0 30px hsla(155, 70%, 45%, 0.35);
+
+    --sidebar-background: 220 30% 10%;
+    --sidebar-foreground: 210 40% 95%;
+    --sidebar-primary: 180 70% 50%;
+    --sidebar-primary-foreground: 220 30% 8%;
+    --sidebar-accent: 220 25% 15%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 220 25% 18%;
+    --sidebar-ring: 180 70% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Outfit', system-ui, sans-serif;
+  }
+
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+
+  .gradient-glass {
+    background: var(--gradient-glass);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .shadow-success {
+    box-shadow: var(--shadow-success);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(180, 70%, 50%) 0%, hsl(165, 60%, 45%) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Webcam container styles */
+  .webcam-container {
+    @apply relative overflow-hidden rounded-2xl;
+    box-shadow: var(--shadow-lg), var(--shadow-glow);
+  }
+
+  /* Glass effect */
+  .glass {
+    @apply backdrop-blur-xl;
+    background: linear-gradient(135deg, hsla(200, 60%, 20%, 0.85) 0%, hsla(180, 50%, 25%, 0.75) 100%);
+    border: 1px solid hsla(180, 70%, 50%, 0.2);
+  }
+
+  /* Pulse animation for detection */
+  .pulse-success {
+    animation: pulse-success 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-success {
+    0%, 100% {
+      box-shadow: 0 0 0 0 hsla(155, 70%, 40%, 0.4);
+    }
+    50% {
+      box-shadow: 0 0 0 15px hsla(155, 70%, 40%, 0);
+    }
+  }
+
+  /* Hand detection indicator */
+  .detection-ring {
+    animation: detection-ring 1.5s ease-out infinite;
+  }
+
+  @keyframes detection-ring {
+    0% {
+      transform: scale(0.95);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1.3);
+      opacity: 0;
+    }
+  }
+
+  /* Smooth fade in */
+  .fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Typing animation */
+  .typing-cursor::after {
+    content: '|';
+    animation: blink 1s step-end infinite;
+  }
+
+  @keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+  }
+}
